@@ -33,3 +33,4 @@ houver cláusulas relevantes além desses temas (ex.: contribuição patronal), 
 Relatório ao cliente: seguir o padrão visual da ata da Analyse (logo da empresa).
 Relatórios em PDF: sempre salvar em `~/Downloads` (padrão do `relatorio.py`) e, em sessão na nuvem, também enviar o arquivo ao usuário.
 Pontos de atenção: NUNCA incluir no PDF nem no Excel (regra vigente desde 26/10/2026, substitui a pergunta anterior). Apresentar os pontos de atenção apenas na resposta no chat, depois de entregar os arquivos, sem perguntar.
+Ausências: se um tema do modelo não existir na convenção, OMITIR a linha. Nunca escrever "Não consta" nem frases de ausência (ex.: "não há limite"). Informação relacionada que exista (ex.: auxílio funeral no lugar de seguro de vida, estabilidades) vai em "Outros pontos relevantes". Observações sobre lacunas do texto (ex.: cláusula citada e ausente) vão só no chat.

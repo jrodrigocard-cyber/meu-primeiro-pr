@@ -49,6 +49,9 @@ Monte um JSON como `relatorios/MR024201-2025-resumo.json` (título, meta, seçõ
 ## Pontos de atenção
 Nunca vão no PDF nem no Excel. Liste-os só na resposta no chat, após entregar os arquivos, sem perguntar.
 
+## Ausências
+Tema inexistente na convenção: omitir a linha. Nunca escrever "Não consta". Informação relacionada vai em Outros pontos; lacunas do texto vão só no chat.
+
 ## Regras
 
 - Cite sempre a cláusula/trecho de origem ao resumir valores (piso, reajuste, vigência).
