@@ -24,7 +24,8 @@ Ao receber o PDF de qualquer convenção/acordo coletivo, gerar resumo em tabela
 5. Vale-transporte
 6. Seguro de vida em grupo
 7. Estabilidade da gestante
-8. Jornada (horas extras, compensação; só citar banco de horas se o texto trouxer regras)
+8. Jornada (horas extras, adicional noturno, limites de horário, repouso)
+8a. Compensação de jornada (linha própria, SEMPRE, logo após Jornada): como fica a compensação/banco de horas; o que pode (acordo individual, termo de adesão, acordo coletivo com sindicato); quantidade de funcionários exigida ou limite por porte do estabelecimento ("não há limite" quando o texto não trouxer); e exceções. Só citar banco de horas se o texto trouxer regras.
 9. Contribuição negocial dos empregados (valor, parcelas, meses de desconto, oposição)
 Regras: citar sempre o nº da cláusula; conferir valores por extenso x numéricos e
 apontar divergências; se o tema não existir no PDF, escrever "Não consta". Se
