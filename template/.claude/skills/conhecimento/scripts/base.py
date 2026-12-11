@@ -2,13 +2,15 @@
 """Base de conhecimento local: SQLite FTS5, sem dependências externas."""
 import argparse
 import re
+import shutil
 import sqlite3
+import subprocess
 import sys
 from datetime import datetime
 from pathlib import Path
 
 DB = Path(__file__).resolve().parents[4] / "data" / "conhecimento.db"
-EXT = {".md", ".txt", ".rst", ".csv", ".json", ".py", ".js", ".ts", ".html", ".sql", ".yml", ".yaml", ".log"}
+EXT = {".pdf", ".md", ".txt", ".rst", ".csv", ".json", ".py", ".js", ".ts", ".html", ".sql", ".yml", ".yaml", ".log"}
 MAX_CHARS = 1200
 
 
@@ -51,11 +53,35 @@ def dividir(texto):
     return partes
 
 
+def paginas_pdf(f):
+    """Texto de cada página. Usa pdftotext (poppler) ou, se faltar, o pacote pypdf."""
+    if shutil.which("pdftotext"):
+        r = subprocess.run(["pdftotext", "-layout", str(f), "-"], capture_output=True)
+        if r.returncode != 0:
+            raise OSError(r.stderr.decode(errors="replace").strip() or "pdftotext falhou")
+        return r.stdout.decode("utf-8", errors="replace").split("\f")
+    try:
+        from pypdf import PdfReader
+    except ImportError:
+        raise OSError("para PDF instale poppler (pdftotext) ou rode: pip install pypdf")
+    return [pg.extract_text() or "" for pg in PdfReader(str(f)).pages]
+
+
+def texto_pdf(f):
+    """Junta as páginas marcando cada trecho com [p. N]; devolve lista de trechos."""
+    trechos = []
+    for i, pg in enumerate(paginas_pdf(f), 1):
+        trechos += [f"[p. {i}] {t}" for t in dividir(pg)]
+    if not trechos:
+        raise OSError("sem texto extraível (PDF escaneado? faça OCR antes, ex.: ocrmypdf)")
+    return trechos
+
+
 def indexar(con, nome, texto, tag):
     remover(con, nome, silencioso=True)
     agora = datetime.now().strftime("%Y-%m-%d %H:%M")
     fid = con.execute("INSERT INTO fontes (nome, tag, indexada_em) VALUES (?,?,?)", (nome, tag, agora)).lastrowid
-    trechos = dividir(texto)
+    trechos = texto if isinstance(texto, list) else dividir(texto)
     con.executemany("INSERT INTO trechos (texto, fonte_id, n) VALUES (?,?,?)",
                     [(t, fid, i) for i, t in enumerate(trechos, 1)])
     con.commit()
@@ -110,7 +136,8 @@ def main():
                 print(f"Não existe: {c}", file=sys.stderr); continue
             for f in arquivos(c):
                 try:
-                    indexar(con, str(f), f.read_text(encoding="utf-8"), args.tag)
+                    conteudo = texto_pdf(f) if f.suffix.lower() == ".pdf" else f.read_text(encoding="utf-8")
+                    indexar(con, str(f), conteudo, args.tag)
                 except (UnicodeDecodeError, OSError) as e:
                     print(f"Ignorado {f}: {e}", file=sys.stderr)
     elif args.cmd == "add-texto":
