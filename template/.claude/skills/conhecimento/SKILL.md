@@ -5,7 +5,7 @@ description: Base de conhecimento local do projeto (SQLite FTS5 em data/conhecim
 
 # Base de conhecimento
 
-Documentos de referência (md, txt, código, csv, etc.) divididos em trechos e indexados localmente em `data/conhecimento.db`. Nada sai do computador. Complementa a skill `anotar` (anotações curtas/decisões).
+Documentos de referência (PDF, md, txt, código, csv, etc.) divididos em trechos e indexados localmente em `data/conhecimento.db`. Nada sai do computador. Complementa a skill `anotar` (anotações curtas/decisões).
 
 ## Como usar (a partir da raiz do projeto)
 
@@ -23,4 +23,4 @@ python3 $B remove caminho/arquivo.md # remove uma fonte
 - Antes de responder perguntas sobre material já indexado, rode `search` e baseie a resposta nos trechos, citando a fonte (`arquivo#trecho`). Se nada relevante for encontrado, diga isso.
 - Sem resultado? Tente sinônimos/termos mais curtos; a busca é por palavras (prefixos funcionam: `contrat*`).
 - Fatos curtos e decisões → `anotar`; documentos e textos longos → `conhecimento`.
-- Nunca edite o banco diretamente; use apenas o script. PDFs/Word: converta para texto antes (ex.: `pdftotext`).
+- Nunca edite o banco diretamente; use apenas o script. PDF é lido direto (precisa de `pdftotext`/poppler ou `pip install pypdf`); cada trecho traz `[p. N]` com a página — cite-a. PDF escaneado (sem texto) precisa de OCR antes (`ocrmypdf`). Word: converta para texto/PDF antes.
